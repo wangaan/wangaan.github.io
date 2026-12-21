@@ -79,7 +79,7 @@ dt{font-weight:700;color:var(--soft)}dd{margin:0}
 .shop{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .shop a{background:var(--hi);color:#1c1a27;border-radius:99px;padding:8px 22px;font:700 16px/1.6 var(--head)}
 @media(max-width:700px){
- nav{justify-content:flex-start;gap:4px}nav a{padding:8px 11px;font-size:14px}
+ header{padding:14px 12px 0}nav{flex-wrap:nowrap;justify-content:space-between;gap:2px}nav a{padding:10px clamp(6px,2.2vw,14px);font-size:clamp(11.5px,3.5vw,15px);white-space:nowrap}
  h1{font-size:34px}h2{font-size:24px}
  .about{grid-template-columns:1fr;gap:32px}
  .avatar{width:210px;height:210px;margin:0 auto}
@@ -91,6 +91,7 @@ dt{font-weight:700;color:var(--soft)}dd{margin:0}
  .contact li,.contact li:nth-child(-n+2){grid-column:auto}
  .top{padding-left:20px}.body{padding:20px 20px 28px}
 }
+@media(max-width:360px){.contact li{gap:12px;padding:16px 12px}.contact a{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
