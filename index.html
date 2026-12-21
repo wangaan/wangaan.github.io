@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vương Trung Ân portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a senior game designer who mostly makes hybrid-casual puzzle games for mobile. Visitors switch between About me, Portfolio, Resume and Contact, and open a game card to read details and store links. Dark grey page with a grid of game cover art; an online CV or resume site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1c1a27;--panel:#272438;--ink:#f1eff8;--soft:#aca8c0;--hi:#f9ef36;--line:#3b3752;--head:"Chakra Petch","Be Vietnam Pro",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:16px/1.75 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(#ffffff12 1px,transparent 1.5px) 0 0/26px 26px,radial-gradient(900px 500px at 85% -5%,#5b3fc455,transparent) no-repeat,var(--bg)}
+a{color:var(--hi);text-decoration:none;overflow-wrap:anywhere}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+header{padding:20px max(3vw,16px) 0}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+nav a{font:500 16px/1.4 var(--head);color:var(--soft);padding:9px 18px;border-radius:99px;text-transform:uppercase}
+nav a:hover{color:var(--ink);text-decoration:none;background:var(--panel)}
+nav a[aria-current]{color:#1c1a27;background:var(--hi)}
+main{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:44px 24px 90px}
+section[hidden]{display:none}
+section{animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+h1,h2,h3{font-family:var(--head);line-height:1.25}
+h1{font-size:44px;margin:0 0 30px}
+h1::after{content:"";display:block;width:56px;height:8px;margin-top:10px;background:var(--hi)}
+h2{font-size:28px;margin:56px 0 20px;display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:12px;height:12px;background:var(--hi)}
+h3{font-size:20px;margin:0}
+p{margin:0 0 18px;max-width:68ch}
+ul{margin:8px 0 0;padding-left:20px}
+li::marker{color:var(--hi)}
+.about{display:grid;grid-template-columns:1fr 250px;gap:48px;align-items:center}
+.avatar{display:block;width:250px;height:250px;border-radius:50%;object-fit:cover;border:6px solid var(--hi);box-shadow:0 0 0 14px #f9ef3622}
+.avatar.pet{border-radius:26%}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:56px}
+.strip img{display:block;width:100%;aspect-ratio:1;border-radius:22%;box-shadow:0 10px 24px #0007;transition:transform .25s}
+.strip img:nth-child(odd){transform:rotate(-4deg)}.strip img:nth-child(even){transform:rotate(4deg)}
+.strip img:hover{transform:translateY(-8px) scale(1.06)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.card{display:flex;flex-direction:column;overflow:hidden;border:2px solid var(--line);border-radius:18px;padding:0;background:var(--panel);color:var(--ink);font:500 18px/1.4 var(--head);text-align:left;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:var(--hi);box-shadow:0 16px 32px #0008}
+.card i{display:block;width:100%;aspect-ratio:1;overflow:hidden}
+.card img{display:block;width:100%;height:100%;object-fit:cover}
+.card span{display:block;padding:12px 16px;border-top:4px solid var(--c);flex:1}
+#v-resume{max-width:800px;margin:0 auto}
+#v-resume .avatar{margin:44px 0 0 20px}
+h3 span{color:var(--soft);font-weight:500}
+h4{font-size:15px;font-weight:500;margin:4px 0 6px;color:var(--hi)}
+article{position:relative;margin:0;padding:0 0 32px 28px;border-left:2px solid var(--line)}
+article::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;background:var(--bg);border:3px solid var(--hi);transform:rotate(45deg)}
+article ul{margin:0}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cols>div{background:var(--panel);border-radius:14px;padding:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 0}
+.tags li{background:#ffffff0f;border:1px solid var(--line);border-radius:8px;padding:2px 10px}
+.minor p{margin:0 0 10px}
+.contact{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.contact li{grid-column:span 2}
+.contact li:nth-child(-n+2){grid-column:span 3}
+.contact li{display:flex;gap:18px;align-items:center;padding:18px 20px;background:var(--panel);border-radius:14px;border:2px solid var(--line)}
+.contact li:hover{border-color:var(--hi)}
+.contact li>*{overflow-wrap:anywhere}
+.contact svg{flex:none;width:30px;height:30px;fill:none;stroke:var(--hi);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+footer{background:#13111c;padding:20px max(3vw,16px);color:var(--soft);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 24px}
+dialog{width:min(820px,calc(100vw - 20px));max-height:calc(100dvh - 40px);padding:0;border:2px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#0a0812d9}
+.top{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;background:var(--c);color:#fff;padding:10px 14px 10px 32px}
+.top h2{flex:1;margin:0;font-size:24px}
+.top h2::before{display:none}
+.top button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.body{padding:28px 32px 36px}
+.art{width:min(260px,100%);aspect-ratio:1;border-radius:22%;overflow:hidden;margin:0 auto 26px;box-shadow:0 14px 30px #0008}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;margin:0 0 22px}
+dt{font-weight:700;color:var(--soft)}dd{margin:0}
+.shop{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.shop a{background:var(--hi);color:#1c1a27;border-radius:99px;padding:8px 22px;font:700 16px/1.6 var(--head)}
+@media(max-width:700px){
+ nav{justify-content:flex-start;gap:4px}nav a{padding:8px 11px;font-size:14px}
+ h1{font-size:34px}h2{font-size:24px}
+ .about{grid-template-columns:1fr;gap:32px}
+ .avatar{width:210px;height:210px;margin:0 auto}
+ #v-resume .avatar{margin:36px auto 0}
+ .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .contact{grid-template-columns:1fr}
+ .contact li,.contact li:nth-child(-n+2){grid-column:auto}
+ .top{padding-left:20px}.body{padding:20px 20px 28px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Main menu">
+<a href="#about">About me</a><a href="#games">Portfolio</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
+</nav></header>
+
+<main>
+<section id="v-about">
+<div class="about"><div>
+<h1>Hello!</h1>
+<p>I'm <b>Vương Trung Ân</b>, a Senior Game Designer with about 6 years of experience in mobile games.</p>
+<p>I mostly work on <a href="#games">hybrid-casual puzzle games for mobile</a>. I sometimes take on other genres, but puzzle is where I spend most of my time.</p>
+</div>
+<img class="avatar pet" src="images/pet.webp" alt="A black cat sitting on a wooden floor"></div>
+<a class="strip" id="strip" href="#games" aria-label="See my portfolio"></a>
+</section>
+
+<section id="v-games" hidden>
+<h1>Portfolio</h1>
+<p>Games I've designed, shipped and operated.</p>
+<div class="grid" id="g-games"></div>
+</section>
+
+<section id="v-resume" hidden>
+<h1>Resume</h1>
+<p>I'm a Senior Game Designer based in Hanoi, Vietnam.<br>Since graduating with an economics degree in 2020, I've worked as a game designer, mostly on mobile puzzle games, and I'm open to new genres.</p>
+
+<img class="avatar" src="images/avatar.jpg" alt="Vương Trung Ân">
+
+<h2>Work experience</h2>
+<article><h3>Senior Game Designer <span>· Falcon Game Studio</span></h3><h4>October 2024 – December 2026</h4>
+<ul><li>Led design from the prototype stage, refining core gameplay, FTUE, live ops systems and hybrid-casual monetization.</li>
+<li>Worked with experts from Google GameLabs and MobileGameDoctor in two Google Hitmaker programs (2025 and 2026).</li></ul></article>
+<article><h3>Game Designer <span>· BIGBEAR UTD</span></h3><h4>April 2023 – September 2024</h4>
+<ul><li>Researched and pitched ideas for new products.</li>
+<li>Developed and ran games across many genres, with a focus on ad monetization.</li></ul></article>
+<article><h3>Game Designer <span>· VNG ZingPlay Game Studio</span></h3><h4>October 2020 – February 2023</h4>
+<ul><li>Developed and ran casual mobile games, mainly match-3 and farming.</li>
+<li>Designed core loops, levels, features and UI/UX.</li>
+<li>Playtested the games, balanced them with player data and created new content.</li></ul></article>
+
+<h2>Skills</h2>
+<div class="cols">
+<div><h3>Design</h3><ul class="tags"><li>Figma</li><li>Miro</li><li>Unity</li></ul></div>
+<div><h3>Data</h3><ul class="tags"><li>SQL</li><li>Power BI</li><li>Firebase</li><li>Excel</li><li>A/B testing</li></ul></div>
+<div><h3>Production</h3><ul class="tags"><li>Jira / Trello</li><li>Git</li></ul></div>
+<div><h3>AI</h3><ul class="tags"><li>Claude Code</li></ul></div>
+</div>
+
+<div class="minor">
+<h2>Education</h2>
+<p><b>University of Economics and Business, VNU</b> (2020)<br>International Economics and Business, GPA 3.1/4</p>
+<p><b>Chu Van An High School, Hanoi</b> (2016)</p>
+
+<h2>Certificates and awards</h2>
+<p>VNG Game Design Fresher (2020)<br>Top 15, Nielsen Market Analysis Competition (2018)</p>
+
+<h2>Languages</h2>
+<p><b>English</b><br>IELTS Academic 7.0 (2018)</p>
+<p><b>Vietnamese</b><br>Native</p>
+</div>
+</section>
+
+<section id="v-contact" hidden>
+<h1>Let's talk</h1>
+<p>Contact me about job opportunities, or just to chat about game design.</p>
+<ul class="contact">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM2 6l10 8 10-8"/></svg><a href="mailto:vuongtrungann@gmail.com">vuongtrungann@gmail.com</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2"/></svg><a href="tel:+84822461800">+84 822 461 800</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM8 11v6M8 7v.1M12 17v-6M12 13c1-3 5-3 5 0v4"/></svg><a href="https://www.linkedin.com/in/vuong-an164a2a1a6/" target="_blank" rel="noopener">LinkedIn</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM16 7h-1.5c-1.5 0-2.5 1-2.5 2.5V21M9 13h6"/></svg><a href="https://www.facebook.com/wangaaannn" target="_blank" rel="noopener">Facebook</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6c-2 .3-3.5 1-4 2-1.500 3-2 6-1.500 9 1.500 1.200 3 2 4.500 2l1-2c2.5 1 5.5 1 8 0l1 2c1.500 0 3-.8 4.500-2 .5-3 0-6-1.500-9-.5-1-2-1.700-4-2l-.5 1.500h-7zM9 12v2M15 12v2"/></svg><a href="https://discord.com/users/331120302056669184" target="_blank" rel="noopener">Discord</a></li>
+</ul>
+</section>
+</main>
+
+<footer><span>Reach me at <a href="mailto:vuongtrungann@gmail.com">vuongtrungann@gmail.com</a> or <a href="#contact">through here</a>.</span></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+
+<script>
+{
+/* ===== GAME DATA: edit only this part =====
+   image: cover picture path; leave empty to use the illustration
+   links: [['Button name','https://...']]                                         */
+const GAMES=[
+{name:'Fish Feast\u2122: Color Flow',color:'#0b5f8a',art:'fish',image:'images/fish.jpg',
+ genre:'Puzzle',publisher:'Falcon',intro:'A 3D color-matching puzzle: send swarms of fish to nibble away giant models, and plan the order to free trapped colors.',work:['Improved the first-time experience so new players pick up the swarm mechanic easily.','Built and iterated on levels to keep the pacing satisfying.'],
+ links:[['Google Play','https://play.google.com/store/apps/details?id=com.fc.fish.feast'],['App Store','https://apps.apple.com/us/app/fish-feast-color-flow/id6796584903']]},
+{name:'Block Match',color:'#3b3f9e',art:'blocks',image:'images/blocks.jpg',
+ genre:'Puzzle',publisher:'Falcon',intro:'A detective-themed puzzle where players slide and match picture blocks to collect items before time runs out.',work:['Simplified onboarding so the slide-and-match rules make sense from the first move.','Tuned puzzle layouts and time limits for a fair, rewarding challenge.'],
+ links:[['Google Play','https://play.google.com/store/apps/details?id=com.fc.detective.block.jam.match.puzzle'],['App Store','https://apps.apple.com/us/app/block-match-block-puzzle/id6756774091']]},
+{name:'Black Hole Master',color:'#4b1f9e',art:'hole',image:'images/hole.jpg',
+ genre:'Hybrid Casual Puzzle',publisher:'Falcon',intro:'A puzzle game where players steer a black hole to swallow and sort items.',
+ work:['Led the product vision and core loop, from early prototype to launch.','Designed the early game, mechanics and progression.','Planned the in-game economy, monetization and live ops.','Worked closely with art and engineering, giving clear specs for each feature.','Kept improving the game using playtests, player data and A/B results.'],
+ links:[['Google Play','https://play.google.com/store/apps/details?id=com.blackhole.collector.master&hl=vi'],['App Store','https://apps.apple.com/vn/app/black-hole-master/id6741784125']]},
+{name:'Screw Puzzle: Wood Nut & Bolt®',color:'#8a4a1c',art:'screw',image:'images/screw.jpg',
+ genre:'Puzzle, Casual',publisher:'Falcon',intro:'A wooden puzzle game where players remove nuts and bolts in the right order to free every plank.',
+ work:['Ran live ops and kept optimizing in-game events.','Rebalanced resource sources and sinks to keep the event economy healthy.','Turned KPI analysis into ideas for new experiments.'],
+ links:[['Google Play','https://play.google.com/store/apps/details?id=com.fc.nut.screw.bolt.washer.fastener.puzzle'],['App Store','https://apps.apple.com/us/app/screw-puzzle-wood-nut-bolt/id6476347601']]},
+{name:'Mèo Du Ký',color:'#b3305f',art:'cat',image:'images/cat.jpg',
+ genre:'Match-3, Puzzle',publisher:'ZingPlay Game Studio',intro:'A match-3 puzzle adventure with a traveling cat, hundreds of levels and a range of blockers.',
+ work:['Made 250 levels with a steady difficulty ramp.','Came up with the blockers and tested the gameplay rules hands-on.','Set the direction for the interface, art style and sound.','Kept the design documents up to date for every version.'],
+ links:[['App Store','https://apps.apple.com/vn/app/m%C3%A8o-du-k%C3%BD/id1638086822?l=vi']]},
+{name:'Thị Trấn Củ Cải',color:'#2f7a35',art:'farm',image:'images/farm.jpg',
+ genre:'Simulation, Farming',publisher:'ZingPlay Game Studio',intro:'A farming simulation where players grow crops and build up their town.',
+ work:['Set up the core gameplay cycle and resource flow.','Created the Expedition feature, which adds strategy and action, along with its UI/UX.','Added new events and items over time.','Used player behavior data to fine-tune balance and experience.'],
+ links:[['Google Play','https://play.google.com/store/apps/details?id=com.zps.spfvn&hl=vi'],['App Store','https://apps.apple.com/vn/app/th%E1%BB%8B-tr%E1%BA%A5n-c%E1%BB%A7-c%E1%BA%A3i-zingplay/id6443668820']]}
+];
+/* ===== END OF GAME DATA ===== */
+
+const svg=s=>`<svg viewBox="0 0 520 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s}</svg>`;
+const ART={
+
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pic=g=>g.image?`<img src="${esc(g.image)}" alt="">`:ART[g.art]||'';
+document.getElementById('g-games').innerHTML=GAMES.map((g,i)=>`<button class="card" style="--c:${g.color}" data-i="${i}"><i>${pic(g)}</i><span>${esc(g.name)}</span></button>`).join('');
+
+document.getElementById('strip').innerHTML=GAMES.map(pic).join('');
+const dlg=document.getElementById('dlg');
+document.addEventListener('click',e=>{
+ const c=e.target.closest('.card');
+ if(c){
+  const g=GAMES[c.dataset.i],row=(a,b)=>b?`<dt>${a}</dt><dd>${esc(b)}</dd>`:'';
+  dlg.style.setProperty('--c',g.color);
+  dlg.innerHTML=`<div class="top"><h2 id="dlg-t">${esc(g.name)}</h2><button data-x aria-label="Close">×</button></div><div class="body"><div class="art">${pic(g)}</div>${g.intro?`<p>${esc(g.intro)}</p>`:''}<dl>${row('Genre',g.genre)}${row('Publisher',g.publisher)}</dl>${g.work.length?`<h3>What I did</h3><ul>${g.work.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:'<p>Details of my work on this game are coming soon.</p>'}${g.links.length?`<div class="shop">${g.links.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')}</div>`:''}</div>`;
+  dlg.showModal();dlg.scrollTop=0;
+ }else if(e.target===dlg||e.target.closest('[data-x]'))dlg.close();
+});
+
+const views=['about','games','resume','contact'];
+const show=()=>{
+ const h=location.hash.slice(1),v=views.includes(h)?h:'about';
+ views.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(dlg.open)dlg.close();
+ scrollTo(0,0);
+};
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
